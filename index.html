@@ -2,57 +2,428 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Gerenciamento de Alunos - DevTech Academy</title>
+
+    <style>
+      :root {
+        --bg: #0b0f14;
+        --panel: #111826;
+        --panel-2: #0e1522;
+        --text: #e6eaf2;
+        --muted: #9aa6b2;
+        --border: #1f2a3a;
+        --accent: #3b82f6;
+        --accent-2: #22d3ee;
+        --success: #22c55e;
+        --warn: #f59e0b;
+        --danger: #ef4444;
+        --radius: 14px;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.02);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        background: radial-gradient(
+            1200px 800px at 10% -20%,
+            rgba(59, 130, 246, 0.12),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 700px at 110% 10%,
+            rgba(34, 211, 238, 0.1),
+            transparent 55%
+          ),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.45;
+      }
+
+      /* App shell */
+      .container {
+        max-width: 1100px;
+        margin: 32px auto 64px;
+        padding: 0 20px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .title {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .badge {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #020617;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        box-shadow: var(--shadow);
+      }
+      h1 {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 0.2px;
+      }
+
+      /* Layout */
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      @media (min-width: 980px) {
+        .grid {
+          grid-template-columns: 360px 1fr;
+        }
+      }
+
+      /* Card */
+      .card {
+        background: linear-gradient(180deg, var(--panel), var(--panel-2));
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px;
+      }
+      .card h2 {
+        margin: 0 0 14px;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      .subtle {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: -6px;
+        margin-bottom: 10px;
+      }
+
+      /* Form */
+      form label {
+        font-size: 14px;
+        color: var(--muted);
+        display: block;
+        margin-bottom: 6px;
+      }
+      .field {
+        margin-bottom: 12px;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+      }
+      input,
+      select {
+        width: 100%;
+        background: #0a1220;
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 11px 12px;
+        border-radius: 12px;
+        outline: none;
+        transition: 0.2s border, 0.2s box-shadow, 0.2s background;
+      }
+      input:focus,
+      select:focus {
+        border-color: color-mix(in oklab, var(--accent) 50%, white 5%);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        background: #0b1424;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .btn {
+        cursor: pointer;
+        border: 1px solid var(--border);
+        color: #e8ecf6;
+        background: #0a1220;
+        padding: 10px 14px;
+        border-radius: 12px;
+        transition: 0.2s transform, 0.2s background, 0.2s border,
+          0.2s box-shadow;
+        user-select: none;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        background: #0c1626;
+      }
+      .btn:active {
+        transform: translateY(0);
+      }
+      .btn.primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #071019;
+        border: 0;
+        box-shadow: var(--shadow);
+        font-weight: 700;
+      }
+      .btn.ghost {
+        background: transparent;
+      }
+      .btn.success {
+        border-color: rgba(34, 197, 94, 0.35);
+        color: #bbf7d0;
+      }
+      .btn.warn {
+        border-color: rgba(245, 158, 11, 0.35);
+        color: #fde68a;
+      }
+      .btn.danger {
+        border-color: rgba(239, 68, 68, 0.35);
+        color: #fecaca;
+      }
+
+      /* Table */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 12px;
+      }
+      thead th {
+        text-align: left;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        padding: 12px;
+        background: #0c1524;
+        border-bottom: 1px solid var(--border);
+      }
+      tbody td {
+        padding: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      tbody tr:hover {
+        background: rgba(59, 130, 246, 0.08);
+      }
+
+      .chip {
+        padding: 4px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-block;
+      }
+      .chip.ok {
+        background: rgba(34, 197, 94, 0.18);
+        color: #86efac;
+        border: 1px solid rgba(34, 197, 94, 0.35);
+      }
+      .chip.no {
+        background: rgba(239, 68, 68, 0.18);
+        color: #fecaca;
+        border: 1px solid rgba(239, 68, 68, 0.35);
+      }
+
+      /* Reports */
+      .reports {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      pre {
+        background: #0a1220;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        color: #cbd5e1;
+        overflow: auto;
+        max-height: 240px;
+      }
+
+      /* Footer tip */
+      .tip {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 10px;
+      }
+
+      /* Small helpers for action buttons in table */
+      .editar.btn {
+        border-color: rgba(59, 130, 246, 0.45);
+        color: #bfdbfe;
+      }
+      .excluir.btn {
+        border-color: rgba(239, 68, 68, 0.45);
+        color: #fecaca;
+      }
+    </style>
   </head>
   <body>
-    <h1>Gerenciamento de Alunos</h1>
+    <div class="container">
+      <header>
+        <div class="title">
+          <span class="badge">DevTech Academy</span>
+          <h1>Gerenciamento de Alunos</h1>
+        </div>
+        <button id="btnLimparForm" class="btn ghost">Limpar formulário</button>
+      </header>
 
-    <form id="formAluno">
-      <label>Nome:</label>
-      <input type="text" id="nome" required /><br /><br />
+      <div class="grid">
+        <!-- Form -->
+        <section class="card">
+          <h2>Cadastrar / Editar</h2>
+          <p class="subtle">
+            Preencha os dados e clique em <strong>Cadastrar</strong>. Para
+            editar, clique no botão <em>Editar</em> na tabela.
+          </p>
 
-      <label>Idade:</label>
-      <input type="number" id="idade" required /><br /><br />
+          <form id="formAluno" autocomplete="off">
+            <div class="field">
+              <label for="nome">Nome</label>
+              <input
+                id="nome"
+                type="text"
+                required
+                placeholder="Ex.: Ana Silva"
+              />
+            </div>
 
-      <label>Curso:</label>
-      <select id="curso" required>
-        <option value="">Selecione</option>
-        <option value="JavaScript">JavaScript</option>
-        <option value="Python">Python</option>
-        <option value="Java">Java</option></select
-      ><br /><br />
+            <div class="field">
+              <label for="idade">Idade</label>
+              <input
+                id="idade"
+                type="number"
+                min="0"
+                required
+                placeholder="Ex.: 19"
+              />
+            </div>
 
-      <label>Nota Final:</label>
-      <input type="number" id="notaFinal" step="0.1" required /><br /><br />
+            <div class="field">
+              <label for="curso">Curso</label>
+              <select id="curso" required>
+                <option value="">Selecione</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="Python">Python</option>
+                <option value="Java">Java</option>
+              </select>
+            </div>
 
-      <button type="submit">Cadastrar</button>
-    </form>
+            <div class="field">
+              <label for="notaFinal">Nota Final</label>
+              <input
+                id="notaFinal"
+                type="number"
+                step="0.1"
+                min="0"
+                max="10"
+                required
+                placeholder="0 a 10"
+              />
+            </div>
 
-    <h2>Lista de Alunos</h2>
-    <table border="1" id="tabelaAlunos">
-      <thead>
-        <tr>
-          <th>Nome</th>
-          <th>Idade</th>
-          <th>Curso</th>
-          <th>Nota Final</th>
-          <th>Aprovado</th>
-          <th>Ações</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
+            <div class="actions">
+              <button type="submit" class="btn primary">Cadastrar</button>
+              <button type="reset" class="btn">Reset</button>
+            </div>
+            <p class="tip">
+              Dica: após clicar em Editar na tabela, os campos serão preenchidos
+              para alteração.
+            </p>
+          </form>
+        </section>
 
-    <h2>Relatórios</h2>
-    <button id="btnAprovados">Listar Aprovados</button>
-    <button id="btnMediaNotas">Média das Notas</button>
-    <button id="btnMediaIdades">Média das Idades</button>
-    <button id="btnAlfabetica">Ordem Alfabética</button>
-    <button id="btnQtdCurso">Qtd por Curso</button>
+        <!-- Table + Reports -->
+        <section class="card">
+          <h2>Lista de Alunos</h2>
 
-    <pre id="saidaRelatorio"></pre>
+          <div
+            style="
+              overflow-x: auto;
+              border: 1px solid var(--border);
+              border-radius: 12px;
+              margin-bottom: 14px;
+            "
+          >
+            <table id="tabelaAlunos">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Idade</th>
+                  <th>Curso</th>
+                  <th>Nota</th>
+                  <th>Aprovado</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
 
+          <h2 style="margin-top: 18px">Relatórios</h2>
+          <div class="reports">
+            <button id="btnAprovados" class="btn success">Aprovados</button>
+            <button id="btnMediaNotas" class="btn">Média das Notas</button>
+            <button id="btnMediaIdades" class="btn">Média das Idades</button>
+            <button id="btnAlfabetica" class="btn">Ordem Alfabética</button>
+            <button id="btnQtdCurso" class="btn warn">Qtd por Curso</button>
+          </div>
+          <pre id="saidaRelatorio">⟵ Clique em um botão de relatório</pre>
+        </section>
+      </div>
+    </div>
+
+    <!-- Seu JS original continua igual -->
     <script src="script.js"></script>
+
+    <script>
+      // QoL: limpar formulário rápido
+      document
+        .getElementById("btnLimparForm")
+        ?.addEventListener("click", () => {
+          document.getElementById("formAluno").reset();
+          document.getElementById("nome").focus();
+        });
+
+      // Decorar "aprovado" na tabela quando renderizar (sem mexer no script.js)
+      // Observa mudanças no tbody e troca ✅/❌ por chips bonitos
+      const tbody = document.querySelector("#tabelaAlunos tbody");
+      const obs = new MutationObserver(() => {
+        Array.from(tbody.querySelectorAll("tr")).forEach((tr) => {
+          const tdAprov = tr.children[4];
+          if (!tdAprov) return;
+          const val = tdAprov.textContent?.trim();
+          if (val === "✅") {
+            tdAprov.innerHTML = '<span class="chip ok">Aprovado</span>';
+          } else if (val === "❌") {
+            tdAprov.innerHTML = '<span class="chip no">Reprovado</span>';
+          }
+          // estiliza botões existentes pelas classes que já usamos no script.js
+          const tdAcoes = tr.children[5];
+          if (tdAcoes) {
+            tdAcoes.querySelectorAll("button").forEach((btn) => {
+              if (btn.classList.contains("editar"))
+                btn.classList.add("btn", "editar");
+              if (btn.classList.contains("excluir"))
+                btn.classList.add("btn", "excluir", "danger");
+            });
+          }
+        });
+      });
+      obs.observe(tbody, { childList: true, subtree: false });
+    </script>
   </body>
 </html>
