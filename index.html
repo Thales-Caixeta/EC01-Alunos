@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerenciamento de Alunos - DevTech Academy</title>
+  </head>
+  <body>
+    <h1>Gerenciamento de Alunos</h1>
+
+    <form id="formAluno">
+      <label>Nome:</label>
+      <input type="text" id="nome" required /><br /><br />
+
+      <label>Idade:</label>
+      <input type="number" id="idade" required /><br /><br />
+
+      <label>Curso:</label>
+      <select id="curso" required>
+        <option value="">Selecione</option>
+        <option value="JavaScript">JavaScript</option>
+        <option value="Python">Python</option>
+        <option value="Java">Java</option></select
+      ><br /><br />
+
+      <label>Nota Final:</label>
+      <input type="number" id="notaFinal" step="0.1" required /><br /><br />
+
+      <button type="submit">Cadastrar</button>
+    </form>
+
+    <h2>Lista de Alunos</h2>
+    <table border="1" id="tabelaAlunos">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Idade</th>
+          <th>Curso</th>
+          <th>Nota Final</th>
+          <th>Aprovado</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Relatórios</h2>
+    <button id="btnAprovados">Listar Aprovados</button>
+    <button id="btnMediaNotas">Média das Notas</button>
+    <button id="btnMediaIdades">Média das Idades</button>
+    <button id="btnAlfabetica">Ordem Alfabética</button>
+    <button id="btnQtdCurso">Qtd por Curso</button>
+
+    <pre id="saidaRelatorio"></pre>
+
+    <script src="script.js"></script>
+  </body>
+</html>
