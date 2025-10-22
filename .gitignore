@@ -1,0 +1,26 @@
+# Arquivos e pastas para ignorar
+
+# Configurações de IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Ambientes virtuais ou dependências (se usar no futuro)
+node_modules/
+.env/
+.venv/
+
+# Logs e cache
+*.log
+__pycache__/
+.DS_Store
+
+# Docker e temporários
+*.pid
+*.tmp
+*.bak
+*.swp
+
+# Sistema
+Thumbs.db
+desktop.ini
